@@ -1,5 +1,6 @@
 # A uinput device carrying the Steam Deck's evdev identity, which is all deckbd
-# matches on. Waits for a systemd password prompt, then types "19" and enter.
+# matches on. Waits for a systemd password prompt, then types "19" and enter
+# until the prompt is answered.
 { pkgs }:
 let
   python = pkgs.python3.withPackages (ps: [ ps.evdev ]);
@@ -103,9 +104,15 @@ let
             return 1
         report("password prompt is waiting")
 
-        press_all(controller)
-        report("PASS")
-        return 0
+        for _ in range(10):
+            press_all(controller)
+            if wait_for(lambda: not prompt_waiting(), tries=10):
+                report("PASS")
+                return 0
+            report("prompt still waiting, typing again")
+
+        report("FAIL password prompt never went away")
+        return 1
 
 
     if __name__ == "__main__":
