@@ -34,7 +34,7 @@
   glslang,
   spirv-cross,
   requireFile,
-  rom ? requireFile {
+  baserom ? requireFile {
     name = "baserom.us.z64";
     url = "https://github.com/JRickey/BattleShip";
     hash = "sha256-FVkuedPFKVzvQ3HUmS8L0lvsIQL8KWRMk+aC9+qZ7z0=";
@@ -177,9 +177,9 @@ clangStdenv.mkDerivation (finalAttrs: {
 
     ./TorchExternal/src/TorchExternal-build/torch pack ../assets ssb64.o2r o2r
   ''
-  + lib.optionalString (rom != null) ''
+  + lib.optionalString (baserom != null) ''
     # Extract ROM assets at build time
-    ( cd .. && build/TorchExternal/src/TorchExternal-build/torch o2r ${rom} )
+    ( cd .. && build/TorchExternal/src/TorchExternal-build/torch o2r ${baserom} )
     cp ../BattleShip.o2r ./BattleShip.o2r
   '';
 
@@ -197,7 +197,7 @@ clangStdenv.mkDerivation (finalAttrs: {
       ../config.yml
     cp -r ../yamls $out/share/battleship/
     ${lib.optionalString (
-      rom != null
+      baserom != null
     ) "install -Dm644 BattleShip.o2r $out/share/battleship/BattleShip.o2r"}
 
     runHook postInstall
