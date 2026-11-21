@@ -18,15 +18,24 @@
   nix-update-script,
 }:
 let
-  cef' = cef-binary.override {
-    version = "152.0.8";
-    gitRevision = "1ce985c";
-    chromiumVersion = "152.0.7977.134";
-    srcHashes = {
-      aarch64-linux = "sha256-mY8qMQ0Qhivf+Tc83IP5QVef0f+uW1jYFZpFVOFTSaE=";
-      x86_64-linux = "sha256-f0fuscKXCZ/7nhLQ3qag1Oq9JVE10RT/Cs6HgL2z/us=";
-    };
-  };
+  cef' =
+    (cef-binary.override {
+      version = "158.0.6";
+      gitRevision = "23f1736";
+      chromiumVersion = "158.0.8127.89";
+      srcHashes = {
+        aarch64-linux = "sha256-5fgXik+lk1Wg+25zCebnAoNSrEZTzJ63iGqUeUHgQ8E=";
+        x86_64-linux = "sha256-wLrHLPC8FeSZQNXll2jGyD9aC4g+euAbAlvzu2lj2wc=";
+      };
+    }).overrideAttrs
+      (old: {
+        # CEF 154+ no longer ships libEGL.so or libGLESv2.so
+        installPhase = lib.concatStringsSep "\n" (
+          lib.filter (line: !(lib.hasInfix "libEGL.so" line || lib.hasInfix "libGLESv2.so" line)) (
+            lib.splitString "\n" old.installPhase
+          )
+        );
+      });
 
   cefArchive = writers.writeJSON "archive.json" {
     type = "minimal";
@@ -73,8 +82,8 @@ rustPlatform.buildRustPackage {
   patches = [
     (fetchpatch {
       name = "screensaver-idle-inhibit.patch";
-      url = "https://github.com/devusb/jellium-desktop/commit/146a638cbcc57c83e4fc0988964d3837ffb831de.patch";
-      hash = "sha256-unPV8WRoMSb0d0RK2pbZXaCC45CULjjBBeki3RRAD7o=";
+      url = "https://github.com/devusb/jellium-desktop/commit/a3a82a6df1ca9fbd768f966cd3e185a473a7a992.patch";
+      hash = "sha256-ZG3Zemq/LvIe31rLZIwJcNyQSkpAP0FeBmlsEyYULt8=";
     })
   ];
 
