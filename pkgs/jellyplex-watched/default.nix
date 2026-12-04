@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonPackage rec {
   pname = "jellyplex-watched";
-  version = "8.5.3";
+  version = "9.1.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "luigi311";
     repo = "JellyPlex-Watched";
     rev = "v${version}";
-    hash = "sha256-H20nVkuAcJ8nA20ZGxIJqxC55roN5XPZv/Bc4jxxSZc=";
+    hash = "sha256-IDzrAAEVOqq+qNJ60s6rm3lCGcnoj4N56jaa281y2mQ=";
   };
 
   propagatedBuildInputs = with python3.pkgs; [
