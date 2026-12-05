@@ -1,4 +1,4 @@
-# This module is intended to extend the upstream herdr home-manager module, and assumes you have enabled that already before using these options.
+# This module extends the upstream herdr home-manager module.
 {
   lib,
   pkgs,
@@ -58,73 +58,79 @@ in
     };
   };
 
-  config = mkIf cfg.enable (mkMerge [
-    {
-      home.activation.herdrPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        registered=$(${herdr} plugin list --json 2>/dev/null) || registered='{}'
-
-        ${jq} -r --arg store "${builtins.storeDir}/" --argjson desired ${lib.escapeShellArg pluginManifests} '
-          .result.plugins[]?
-          | select((.manifest_path // "") | startswith($store))
-          | select(.manifest_path as $p | $desired | index($p) | not)
-          | .plugin_id
-        ' <<<"$registered" | while read -r id; do
-          run ${herdr} plugin unlink "$id" >/dev/null 2>&1 || true
-        done
-
-        ${jq} -r --argjson desired ${lib.escapeShellArg pluginManifests} '
-          ($desired - [.result.plugins[]?.manifest_path])[]
-        ' <<<"$registered" | while read -r manifest; do
-          run ${herdr} plugin link "$manifest" >/dev/null
-        done
-      '';
-    }
-
-    (mkIf cfg.claudeCodeHooks.enable {
-      programs.claude-code.settings.hooks.SessionStart = [
-        {
-          matcher = "^(startup|resume|clear|compact|fork)$";
-          hooks = [
-            {
-              type = "command";
-              command = sessionHook "claude";
-              timeout = 10;
-            }
-          ];
-        }
-      ];
+  config = mkMerge [
+    (mkIf cfg.server.enable {
+      programs.herdr.enable = true;
     })
 
-    (mkIf cfg.codexHooks.enable {
-      programs.codex = {
-        settings.features.hooks = true;
-        hooks.SessionStart = [
+    (mkIf cfg.enable (mkMerge [
+      {
+        home.activation.herdrPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          registered=$(${herdr} plugin list --json 2>/dev/null) || registered='{}'
+
+          ${jq} -r --arg store "${builtins.storeDir}/" --argjson desired ${lib.escapeShellArg pluginManifests} '
+            .result.plugins[]?
+            | select((.manifest_path // "") | startswith($store))
+            | select(.manifest_path as $p | $desired | index($p) | not)
+            | .plugin_id
+          ' <<<"$registered" | while read -r id; do
+            run ${herdr} plugin unlink "$id" >/dev/null 2>&1 || true
+          done
+
+          ${jq} -r --argjson desired ${lib.escapeShellArg pluginManifests} '
+            ($desired - [.result.plugins[]?.manifest_path])[]
+          ' <<<"$registered" | while read -r manifest; do
+            run ${herdr} plugin link "$manifest" >/dev/null
+          done
+        '';
+      }
+
+      (mkIf cfg.claudeCodeHooks.enable {
+        programs.claude-code.settings.hooks.SessionStart = [
           {
+            matcher = "^(startup|resume|clear|compact|fork)$";
             hooks = [
               {
                 type = "command";
-                command = sessionHook "codex";
+                command = sessionHook "claude";
                 timeout = 10;
               }
             ];
           }
         ];
-      };
-    })
+      })
 
-    (mkIf cfg.server.enable {
-      systemd.user.services.herdr = {
-        Unit = {
-          Description = "herdr server";
-          X-SwitchMethod = "keep-old";
+      (mkIf cfg.codexHooks.enable {
+        programs.codex = {
+          settings.features.hooks = true;
+          hooks.SessionStart = [
+            {
+              hooks = [
+                {
+                  type = "command";
+                  command = sessionHook "codex";
+                  timeout = 10;
+                }
+              ];
+            }
+          ];
         };
-        Service = {
-          ExecStart = "${lib.getExe cfg.package} server";
-          Restart = "on-failure";
-          KillMode = "mixed";
+      })
+
+      (mkIf cfg.server.enable {
+        systemd.user.services.herdr = {
+          Unit = {
+            Description = "herdr server";
+            X-SwitchMethod = "keep-old";
+          };
+          Service = {
+            ExecStart = "${lib.getExe cfg.package} server";
+            Restart = "on-failure";
+            KillMode = "mixed";
+          };
+          Install.WantedBy = [ "default.target" ];
         };
-        Install.WantedBy = [ "default.target" ];
-      };
-    })
-  ]);
+      })
+    ]))
+  ];
 }
