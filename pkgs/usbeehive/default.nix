@@ -29,6 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     udev
   ];
 
+  checkFlags = [
+    # requires /sys
+    "--skip=sysfs::reader::tests::only_the_linux_handle_is_live"
+  ];
+
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--flake" ];
   };
