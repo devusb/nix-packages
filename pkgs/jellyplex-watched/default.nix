@@ -44,6 +44,12 @@ python3.pkgs.buildPythonPackage rec {
     runHook postInstall
   '';
 
+  checkPhase = ''
+    runHook preCheck
+    PYTHONPATH="" $out/bin/jellyplex-watched --help > /dev/null
+    runHook postCheck
+  '';
+
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--flake" ];
   };
