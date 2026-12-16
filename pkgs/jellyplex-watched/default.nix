@@ -20,11 +20,13 @@ python3.pkgs.buildPythonPackage rec {
   propagatedBuildInputs = with python3.pkgs; [
     plexapi
     packaging
+    pydantic-settings
     requests
     python-dotenv
     aiohttp
     pydantic
     loguru
+    pyyaml
   ];
 
   installPhase = ''
