@@ -6,16 +6,16 @@
 
 buildGoModule rec {
   pname = "simple-proxy";
-  version = "1.4.0";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "jthomperoo";
     repo = "simple-proxy";
     rev = "v${version}";
-    hash = "sha256-O6SNyEetKQp2B3ntQpX2AJzqb43edbL9KBt/Z9Yfl28=";
+    hash = "sha256-Ks1OOHd7nePEGEqiyRzxPMU1I1TMH87yXKgKQzaEelc=";
   };
 
-  vendorHash = "sha256-VYHx8P6uq6TZA0SlHcjKrBP4VVjYWZUl9dZ+pwUkqrU=";
+  vendorHash = "sha256-SaWChJU9n7cCNg4szKYgfGiEQBkXbbxIsqDKe8G0C7c=";
 
   ldflags = [
     "-s"
