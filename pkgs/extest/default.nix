@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage {
   pname = "extest";
-  version = "1.0.3-unstable-2026-05-25";
+  version = "1.0.5-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "Supreeeme";
     repo = "extest";
-    rev = "cb77cd4f80f83393a24bae17dd975e14fa6eb1b2";
-    hash = "sha256-afonaHQCTtOJOAFRsiarFkFVI+FurVva9AUVSWmRqY4=";
+    rev = "f4455a815faf3b366fff149a9dcf3ff194e0b879";
+    hash = "sha256-mFy2fTeQtzzFefeXG88kufwWmGbjoEJ9ZQ/SLoJyjTU=";
   };
 
-  cargoHash = "sha256-IKpxj71AP5bkP2RWmfVUZOW8/9ESv5+LkwiFhUura6g=";
+  cargoHash = "sha256-u+aOOMej9ZtkKgVAHWfQyQTAiK116DjAeumdzG2Hqzo=";
 
   nativeBuildInputs = [
     pkg-config
