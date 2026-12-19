@@ -82,8 +82,8 @@ rustPlatform.buildRustPackage {
   patches = [
     (fetchpatch {
       name = "screensaver-idle-inhibit.patch";
-      url = "https://github.com/devusb/jellium-desktop/commit/a3a82a6df1ca9fbd768f966cd3e185a473a7a992.patch";
-      hash = "sha256-ZG3Zemq/LvIe31rLZIwJcNyQSkpAP0FeBmlsEyYULt8=";
+      url = "https://github.com/devusb/jellium-desktop/commit/392dc09ef659d0fc8cdc69245835ad30a052942a.patch";
+      hash = "sha256-jsYp5GtR4IZ6zQ2p6eCQtgA9LJKhESsMZiW+rYEnctQ=";
     })
   ];
 
