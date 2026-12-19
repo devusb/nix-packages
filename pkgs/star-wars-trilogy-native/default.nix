@@ -39,13 +39,13 @@ let
 in
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "star-wars-trilogy-native";
-  version = "0-unstable-2026-12-18";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "snicolast";
     repo = "StarWarsTrilogyNative";
-    rev = "782b7529c65d7475f06e62a0d0b0697ff74f7ea3";
-    hash = "sha256-qSSMrSdv0tvtjzldKIJg37rbEm1o+I2EPUQhbxaVHGI=";
+    rev = "25caa2537eadfd062ac12b36f1e7d43589fc0e90";
+    hash = "sha256-XSi/jUxgyOT4BbMXUyUTAOxpGsIwJ4ZI5VJVuXl2IQs=";
   };
 
   nativeBuildInputs = [
