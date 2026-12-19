@@ -26,4 +26,5 @@ final: prev: {
   usbeehive = final.callPackage ./pkgs/usbeehive { };
   jellium-desktop = final.callPackage ./pkgs/jellium-desktop { };
   yodecomp = final.callPackage ./pkgs/yodecomp { };
+  star-wars-trilogy-native = final.callPackage ./pkgs/star-wars-trilogy-native { };
 }

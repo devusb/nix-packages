@@ -1,0 +1,31 @@
+{
+  "FreeType": {
+    "file": "freetype-2.13.3.tar.xz",
+    "hash": "sha256-BVA1BmbUJ8dNrrhdWse7NTrLpfdpVjlZlTEanG8GMok=",
+    "urls": [
+      "https://downloads.sourceforge.net/project/freetype/freetype2/2.13.3/freetype-2.13.3.tar.xz",
+      "https://download.savannah.gnu.org/releases/freetype/freetype-2.13.3.tar.xz"
+    ]
+  },
+  "HDPack": {
+    "file": "nicoswt-a839d3e.zip",
+    "hash": "sha256-dt/6qH3w3BO7AJ6cwpO4Im8ZUbiMkhteecnPur0gKXE=",
+    "urls": [
+      "https://github.com/snicolast/nicohdpacks/releases/download/nicoswt-a839d3e/nicoswt.zip"
+    ]
+  },
+  "NicoEngine": {
+    "file": "NicoEngine-3356562977c3cce6ff1580827971a0d11e0d498f.zip",
+    "hash": "sha256-PwrpRO6EUskbugCVjV7nhUCMsPhGIzz3fkDwxw5dZxU=",
+    "urls": [
+      "https://github.com/snicolast/NicoEngine/archive/3356562977c3cce6ff1580827971a0d11e0d498f.zip"
+    ]
+  },
+  "miniz": {
+    "file": "miniz-3.0.2.zip",
+    "hash": "sha256-raONsLcDpW091tV7+EqcXWZJIdhw2P6k2xU5eftTMsU=",
+    "urls": [
+      "https://github.com/richgel999/miniz/releases/download/3.0.2/miniz-3.0.2.zip"
+    ]
+  }
+}
