@@ -82,6 +82,7 @@
                   "usbeehive"
                   "jellium-desktop"
                   "yodecomp"
+                  "star-wars-trilogy-native"
                 ];
                 "x86_64-linux" = [
                   "message-bridge"
