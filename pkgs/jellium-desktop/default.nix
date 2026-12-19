@@ -70,13 +70,13 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "jellium-desktop";
-  version = "0-unstable-2026-12-14";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "andrewrabert";
     repo = "jellium-desktop";
-    rev = "eaa8582b3736ab38e59b0923aee2cbf09a67c875";
-    hash = "sha256-X/7m6Jzv2DXNPaG5BnGbsL/WCzTv+x+VQGjrd6NY498=";
+    rev = "efd0df1e6898ebaabbbcfd03292ae297c0d35760";
+    hash = "sha256-Eq4Cju9wo4UAzyUizZWQ1OHBbsK27x8fOsYRL2LPOPs=";
   };
 
   patches = [
@@ -88,7 +88,7 @@ rustPlatform.buildRustPackage {
   ];
 
   cargoRoot = "src";
-  cargoHash = "sha256-uJGfyv0+7yzR/6No+sSgvUduzxPy3/RjWbf5lRSCtTc=";
+  cargoHash = "sha256-sMek/3LkaCk7mVmY38JbmMkIotk3TMBXV+4YRHOlnrU=";
 
   strictDeps = true;
 
