@@ -18,14 +18,14 @@ let
 in
 python3.pkgs.buildPythonApplication rec {
   pname = "dlt";
-  version = "1.33.0";
+  version = "1.34.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dlt-hub";
     repo = "dlt";
     rev = version;
-    hash = "sha256-ZZaR5zhA24qHIr1Lxy0vJ+cA5DUNFUe5zOmdRtEdDWE=";
+    hash = "sha256-vOuI05DE+2WP3+ax7PZomYtl+7K9/h3vQkqV02LaV0M=";
   };
 
   build-system = [
