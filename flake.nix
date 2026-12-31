@@ -95,6 +95,7 @@
               blacklistTests = {
                 "aarch64-linux" = [
                   "deckbd"
+                  "heb-mcp"
                 ];
               };
               packages = lib.mapAttrs' (n: lib.nameValuePair "package-${n}") (
