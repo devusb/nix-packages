@@ -27,4 +27,8 @@ final: prev: {
   jellium-desktop = final.callPackage ./pkgs/jellium-desktop { };
   yodecomp = final.callPackage ./pkgs/yodecomp { };
   star-wars-trilogy-native = final.callPackage ./pkgs/star-wars-trilogy-native { };
+  gh-axi = final.callPackage ./pkgs/gh-axi { };
+  tasks-axi = final.callPackage ./pkgs/tasks-axi { };
+  quota-axi = final.callPackage ./pkgs/quota-axi { };
+  chrome-devtools-axi = final.callPackage ./pkgs/chrome-devtools-axi { };
 }
