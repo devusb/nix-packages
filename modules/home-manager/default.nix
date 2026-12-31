@@ -6,6 +6,7 @@ let
     herdr = ./herdr.nix;
     collie = ./collie.nix;
     agent-deck = ./agent-deck.nix;
+    firstmate = ./firstmate;
   };
 
   default =
