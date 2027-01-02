@@ -11,6 +11,7 @@
   wrapGAppsHook4,
   writers,
   libGL,
+  aws-lc,
   ffmpeg,
   libxkbcommon,
   libxcb,
@@ -99,6 +100,7 @@ rustPlatform.buildRustPackage {
   ];
 
   buildInputs = [
+    aws-lc
     libxcb
     libxkbcommon
     ffmpeg
