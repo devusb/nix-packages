@@ -7,16 +7,16 @@
 
 buildGoModule {
   pname = "setec";
-  version = "0-unstable-2026-10-02";
+  version = "0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     owner = "tailscale";
     repo = "setec";
-    rev = "bc168fdb236279b5c5a43d14685df674d7fefb35";
-    hash = "sha256-KxMYxRGFXvgQwaJiUb28J9nBDvplpTG/ZCbCr3Upq2E=";
+    rev = "7eee0bfb8a50c8734fbd7404971143196a56234d";
+    hash = "sha256-GbDvp67F/mG1ICr6jrGjmegdxtf3fSJNIsWT3tvhK08=";
   };
 
-  vendorHash = "sha256-OWW4+k/+tpAn5N4w0/5peEpGwbIHVyXp2m857JVKuFs=";
+  vendorHash = "sha256-6+PhBvg3/Z1543/zjtFAaAp1JQ93jSEBhhLm/xVXOSg=";
 
   ldflags = [
     "-s"
