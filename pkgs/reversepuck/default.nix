@@ -8,14 +8,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "reversepuck";
-  version = "0.9.68";
+  version = "0.9.77";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "safijari";
     repo = "openpuck";
     tag = finalAttrs.version;
-    hash = "sha256-IdxC5wyDVAl6uJZCel/3XMk+Qia5tIacSlj5TO2++cI=";
+    hash = "sha256-EnPtRhoOUPnEzRefJM3wn2L9AsSlpqybTyqj+iacZdI=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
