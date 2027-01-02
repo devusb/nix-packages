@@ -4,8 +4,16 @@ set -euo pipefail
 
 nixfile=pkgs/dreamm/default.nix
 
-latest=$(curl -fsSL https://dreamm.aarongiles.com/version.xml \
-  | xmllint --xpath 'string(//*[local-name()="entry"][1]/*[local-name()="title"])' -)
+if ! feed=$(curl -fsSL --connect-timeout 20 --retry 3 --retry-all-errors \
+  https://dreamm.aarongiles.com/version.xml); then
+  echo "dreamm: version feed unreachable, skipping" >&2
+  exit 0
+fi
+if ! latest=$(xmllint --xpath 'string(//*[local-name()="entry"][1]/*[local-name()="title"])' - <<<"$feed") \
+  || [ -z "$latest" ]; then
+  echo "dreamm: version feed unparseable, skipping" >&2
+  exit 0
+fi
 version=${latest#DREAMM }
 current=$(grep -oP 'version = "\K[^"]+' "$nixfile")
 
