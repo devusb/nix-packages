@@ -15,10 +15,10 @@
     ]
   },
   "NicoEngine": {
-    "file": "NicoEngine-81b7d373c9984f1e2423681a386f0f5a975f7828.zip",
-    "hash": "sha256-TFetn8Y/EPQzAmogWsGnPfCZJpNfuZoZlVwfDHfXb3o=",
+    "file": "NicoEngine-f151d6fd7b62a01d1bcb7448ac2748f1a89dfee2.zip",
+    "hash": "sha256-7lzcG9Sm6vsxvMdC4rumn/iWQIcW/PY0STfTLWIKq40=",
     "urls": [
-      "https://github.com/snicolast/NicoEngine/archive/81b7d373c9984f1e2423681a386f0f5a975f7828.zip"
+      "https://github.com/snicolast/NicoEngine/archive/f151d6fd7b62a01d1bcb7448ac2748f1a89dfee2.zip"
     ]
   },
   "miniz": {
