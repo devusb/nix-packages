@@ -9,17 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "usbeehive";
-  version = "0.14.0";
+  version = "0.15.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "abrauchli";
     repo = "usbeehive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6YCv2ts+70ClLrxaTiwIBNA/d14k+fMI6pzliPTGoNg=";
+    hash = "sha256-3vG081u9q3pM/k2sFyvIeJTfvHc/zc30GvyaDu6PMuY=";
   };
 
-  cargoHash = "sha256-Ixfu30aWcP4GzTEFeCBZFsEkpRhatQHH0Hl8AKdbYDg=";
+  cargoHash = "sha256-mc1yBfZiVEB00f2oCjvtR94ett/5dK8Rdkib+BciURk=";
 
   nativeBuildInputs = [
     pkg-config
