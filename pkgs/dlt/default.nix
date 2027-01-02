@@ -40,7 +40,7 @@ python3.pkgs.buildPythonApplication rec {
     hexbytes
     humanize
     jsonpath-ng'
-    orjson
+    meteorjson
     packaging
     pathvalidate
     pendulum
